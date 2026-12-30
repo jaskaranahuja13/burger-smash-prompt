@@ -1,7 +1,13 @@
 # The Smash Prompt
 
+![The burger bursting apart on the web page](smash.jpg)
+
 Build the burger from the Reel: click it, it bursts, it slams back together.
 Two steps: make the pictures, then paste the big prompt into your AI coding tool.
+
+![The same page before you smash it](before.jpg)
+
+(Napkins is a demo restaurant.)
 
 ## Step 1: make the pictures
 
