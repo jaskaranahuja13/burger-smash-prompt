@@ -41,7 +41,7 @@ If your tool can't make a transparent background, ask for a plain white one and 
 Put all the pictures in a folder called `food`, then paste everything below.
 
 ```text
-Build a full-screen hero for a restaurant website where the visitor can smash the burger. Use one HTML file with plain JavaScript and no libraries. The pictures are in /food: burger.webp (the whole burger), layer-1.webp (top bun) to layer-6.webp (bottom bun), and crumb-1.webp to crumb-3.webp. Read each picture's real width and height before placing it.
+Build a full-screen hero for a restaurant website where the visitor can smash the burger. Use one HTML file with plain JavaScript and no libraries. The pictures are in /food: burger.webp (the whole burger), layer-1.webp (top bun) to layer-6.webp (bottom bun), and crumb-1.webp to crumb-3.webp. The pictures have empty space around the food, and a different amount in each one. When they load, crop every picture to its visible pixels before measuring or placing it. Load Rubik Black from Google Fonts and wait for it before drawing. Run the page on a small local server, because reading pixels fails when the file is opened directly.
 
 LOOK
 - Warm cream background (#f3e6cb) with a soft light in the middle and a faint tone-on-tone pattern of food drawings.
@@ -51,16 +51,16 @@ LOOK
 - Realistic and appetising. No gradients on text, no glass cards, no emojis.
 
 HOW IT IS BUILT
-- Place the six layers so that, stacked, they line up exactly with burger.webp. Keep each layer's position in one list so I can adjust it.
+- Place the six layers so that, stacked, they line up exactly with burger.webp. To find the positions, put the layers over burger.webp at half transparency, compare, and adjust until they match. Keep each layer's position in one list so I can adjust it.
 - When the burger is at rest, show only burger.webp. Show only the six layers while it is apart. Never show both at once, or the burger looks doubled.
-- Draw the word on a canvas from the font's outlines, split into many short points, so that the letters can really bend. Do not just scale the text.
+- The letters must really bend. Draw the word once on a hidden canvas, then redraw it every frame in thin vertical strips about 2 pixels wide, moving the top of each strip down under the burger's weight while the bottom stays put. Do not just scale the text.
 - Draw the crumbs on a canvas too.
 - Move everything with springs (stiffness and damping), not fixed-length easing, so that it feels heavy.
 
 WHAT HAPPENS
 1. On load, the layers drop in one by one from the bottom bun up, about 0.12 seconds apart. The word dips a little more with each landing.
 2. Press and hold: the burger squashes down and gets slightly wider, and the word sinks under its weight.
-3. Let go: it bursts. Every layer flies to its own place around the screen, each with a different tilt and size, with the patty the largest. About 90 crumbs spray outwards, a few of them big, blurred and close to the camera. A ripple runs out through the letters from the centre.
+3. Let go: it bursts. Every layer flies to its own place around the screen, each with a different tilt and size, with the patty the largest. Every layer stays fully on screen. About 90 crumbs spray outwards, a few of them big, blurred and close to the camera. A ripple runs out through the letters from the centre.
 4. The layers hang in the air for about 1 second and drift slowly, almost in slow motion.
 5. They slam back together from the bottom bun up, about 0.1 seconds apart, with a small bounce each time and the biggest bounce on the top bun. Then swap back to burger.webp.
 6. It can be smashed again as soon as it has landed.
